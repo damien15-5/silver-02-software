@@ -1,0 +1,92 @@
+{
+  "manifest_version": "1.0",
+  "milestone": "M5",
+  "generated_at": "2026-12-22T17:32:00Z",
+  "vehicle_baseline": "Silver 02 / Silverpod 3 (A01/B01 — legacy concepts prior to Silverpod 2 excluded)",
+  "deliverables": [
+    "/home/antigravity/silver-02-architecture/SILVER02_END_TO_END_ARCHITECTURE.md",
+    "/home/antigravity/silver-02-architecture/EXACT_MODEL_RECOMMENDATIONS.md",
+    "/home/antigravity/silver-02-architecture/OEM_BENCHMARK_MATRIX.md",
+    "/home/antigravity/silver-02-architecture/HARDWARE_SOFTWARE_BOM_MAPPING.md",
+    "/home/antigravity/silver-02-architecture/ARCHITECTURE_MANIFEST.json"
+  ],
+  "key_vehicle_specs": {
+    "envelope_nominal_mm": [2500, 1500, 1650],
+    "envelope_b01_mesh_m": [2.586, 1.587, 1.630],
+    "wheelbase_mm": 1690,
+    "track_mm": 1300,
+    "floor_height_mm": 370,
+    "mass_curb_gvw_kg": [582, 742],
+    "battery_pack_option_a": "32S LFP, 102.4 V nom (80.0-116.8 V), 78 Ah, 7987.2 Wh gross, 6789.12 Wh usable",
+    "powertrain": "Rear transverse motor, 8 kW cont / 12 kW peak (30 s), 55 Nm peak, ~10:1 reduction",
+    "braking": "Dual hydraulic, 0.6 g (69.5% front), 20% grade hold, >=2 s hill-hold, regen supplemental",
+    "solar_vipv": "8 flexible islands, 0.6204 m2, 124.08 Wp, 66.12 Wh/day net after 5 W standby",
+    "manual_ceiling_kmh": 45,
+    "reverse_ceiling_kmh": 8,
+    "auto_trial_ceiling_kmh": 10,
+    "sensors": "7 cameras (C1-C7 1080p30 12-bit) + 5 radars (1 front, 4 corner) + IMU + GNSS",
+    "latency_budget_ms": 250,
+    "autonomy_compute_cap_w": 110,
+    "can_bus": "500 kbit/s classic CAN (signals_e12, 156 kbit/s = 31.2% load)",
+    "target_retail_usd": "<10000 (autonomy priced separately)"
+  },
+  "selected_models_and_repos": {
+    "powertrain_bms_solar": [
+      {"name": "FASTSim", "path": "battery/FASTSim", "license": "Apache-2.0"},
+      {"name": "PyBaMM", "path": "battery/PyBaMM", "license": "BSD-3-Clause"},
+      {"name": "foxBMS 2", "path": "embedded/foxbms-2", "license": "BSD-3-Clause"},
+      {"name": "Libre-Solar-BMS-firmware", "path": "embedded/Libre-Solar-BMS-firmware", "license": "Apache-2.0"},
+      {"name": "ElectroMechanicalDrives", "path": "powertrain/ElectroMechanicalDrives", "license": "BSD-3-Clause"},
+      {"name": "EVerest", "path": "charging/EVerest", "license": "Apache-2.0"}
+    ],
+    "localization_and_maps": [
+      {"name": "robot_localization", "path": "autonomy/robot_localization", "license": "BSD-3-Clause"},
+      {"name": "MapTR", "path": "ad_models/MapTR", "license": "MIT"},
+      {"name": "PMTiles", "path": "hmi/PMTiles", "license": "BSD-3-Clause"},
+      {"name": "maplibre-gl-js", "path": "hmi/maplibre-gl-js", "license": "BSD-3-Clause"},
+      {"name": "kalibr", "path": "perception/kalibr", "license": "BSD-3-Clause"}
+    ],
+    "perception": [
+      {"name": "RT-DETR", "path": "perception/RT-DETR", "license": "Apache-2.0"},
+      {"name": "YOLOPv2", "path": "perception/YOLOPv2", "license": "MIT (BDD100K NC weight caveat)"},
+      {"name": "ByteTrack", "path": "perception/ByteTrack", "license": "MIT"},
+      {"name": "CRN", "path": "ad_models/CRN", "license": "MIT"},
+      {"name": "FlashOcc", "path": "ad_models/FlashOcc", "license": "Apache-2.0"}
+    ],
+    "planning_and_e2e_shadow": [
+      {"name": "navigation2", "path": "autonomy/navigation2", "license": "AMBER (BSD-3/Apache-2.0/LGPL-2.1)"},
+      {"name": "SparseDrive", "path": "ad_models/SparseDrive", "license": "MIT"},
+      {"name": "DiffusionDrive", "path": "ad_models/DiffusionDrive", "license": "MIT"},
+      {"name": "DriveLM", "path": "ad_models/DriveLM", "license": "Apache-2.0"},
+      {"name": "openpilot", "path": "autonomy/openpilot", "license": "MIT"}
+    ],
+    "middleware_hmi_ota_sim": [
+      {"name": "FreeRTOS-Kernel", "path": "embedded/FreeRTOS-Kernel", "license": "MIT"},
+      {"name": "autoware_msgs", "path": "autonomy/autoware_msgs", "license": "Apache-2.0"},
+      {"name": "rosbag2", "path": "autonomy/rosbag2", "license": "Apache-2.0"},
+      {"name": "mcap", "path": "autonomy/mcap", "license": "MIT"},
+      {"name": "cantools", "path": "can/cantools", "license": "MIT"},
+      {"name": "OVMS3", "path": "embedded/OVMS3", "license": "MIT"},
+      {"name": "lvgl", "path": "hmi/lvgl", "license": "MIT"},
+      {"name": "lichtblick", "path": "hmi/lichtblick", "license": "MPL-2.0"},
+      {"name": "rauc", "path": "ota/rauc", "license": "LGPL-2.1"},
+      {"name": "gz-harmonic", "path": "sim/gz-harmonic", "license": "Apache-2.0"},
+      {"name": "sumo", "path": "sim/sumo", "license": "EPL-2.0"}
+    ]
+  },
+  "grounding_sources": [
+    "/home/antigravity/silver-02-synthesis/EXECUTIVE_SUMMARY.md",
+    "/home/antigravity/silver-02-synthesis/SILVERPOD_2_TO_3_EVOLUTION_AND_SYNTHESIS.md",
+    "/home/antigravity/silver-02-synthesis/LAGOS_SIMULATIONS_V1_TO_V4_ANALYSIS.md",
+    "/home/antigravity/silver-02-synthesis/05_OSS_AND_DATASETS_AUDIT.md",
+    "/home/antigravity/silver-02-synthesis/EXISTING_DRIVE_CORPUS_ANALYSIS_AND_GAPS.md",
+    "/home/antigravity/silver-02-oss/oss_cloned_inventory.csv",
+    "/home/antigravity/silver-02-research/existing_drive_syntheses/EXISTING_LIBRARY_DEEP_READ_OVERVIEW.md",
+    "/home/antigravity/.agents/teamwork/worker_existing_pdf_reader/handoff.md"
+  ],
+  "caveats": [
+    "M3a new_syntheses/ was still empty during M5 execution; autonomous driving model picks rely on cloned OSS repo metadata, license audit, and workspace-verified vehicle specs.",
+    "External OEM compute/TOPS/VRAM figures are labeled [EXT] in markdown docs.",
+    "Lagos Sim V3 dynamics.js:43 double-power/torque bug and missing 8 km/h reverse cap must be fixed before RL/E2E training."
+  ]
+}

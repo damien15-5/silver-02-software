@@ -16,20 +16,26 @@
 - **Full 2D closed-loop autonomy simulator** (`silver02/sim/closed_loop_2d.py`, `hmi/sim_2d_replay.html`) — 8/8 scenarios passed with **0 collisions** (nominal straight, tight 5 m curve, emerging pedestrian, wet stop, door open, heartbeat loss, sensor dropout, geofence exit).
 - **Real Battery SoH/RUL ML & BMS Anomaly Detector** (`silver02/ml/bms_soh_and_anomaly.py`, `docs/ml_battery_report.json`) — trained on Apache-2.0 Kaggle datasets (`nasa-battery-cycle-level-dataset`: **R² 0.9731 SoH / 0.9881 RUL**; `ev-battery-degradation-and-charge` LFP slice: **R² 0.9679, MAE 0.321%**).
 - **Ready-to-push Kaggle GPU Suite** (`kaggle_jobs/silver02_gpu_suite/`) — Apache-2.0 `RT-DETR` FP32/FP16 latency benchmark vs E14 50 ms budget + battery ML + 500-trip Monte-Carlo sim.
+- **Complete open-source software matrix** → [`docs/COMPLETE_OSS_MATRIX.md`](docs/COMPLETE_OSS_MATRIX.md) (every subsystem, Dec 2026 verified licenses, copyleft/NC gotchas, and Solo-Builder Picks).
+- **Procedural Blender 4.0.2 3D CAD model** (`blender/build_silver02.py`, `blender/render_views.py`, `blender/outputs/silver02.glb` **1.02 MB**, 4 studio renders) — 221 mesh parts matching A01 `2.50 × 1.50 × 1.65 m` (`2.525 × 1.504 × 1.649 m` bbox), 8 articulated nodes (`Wheel_*`, `Door_L/R`, `Steer_*`), Option A LFP pack, 8-island solar, orange HV cables, seats, dash, C1–C7 cams & 5 radars.
+- **Real-world environment, weight, weather & Lagos traffic simulation** (`silver02/sim/environment.py`, `silver02/sim/traffic.py`, `silver02/sim/world_sim.py`, `docs/world_sim_report.json`) — 6 weather presets (rain/wet `μ`/puddle, wind, temp→HVAC/R/cooling, sun→PV, haze/glare cam visibility, radar attenuation), 1–2 occupants & cargo CG/SSF, potholes, mixed Lagos actors (`car`, `okada`, `danfo_bus`, `keke`, `pedestrian`), RT-DETR/YOLOPv2/ByteTrack GT export; **5/5 presets PASS with 0 collisions**.
+- **Interactive 3D WebGL simulator** (`hmi/silver02_3d_sim.html`) — Three.js loads `silver02.glb` (with procedural fallback), live weather/rain/wind/sun, Lagos traffic, sliding doors, C1–C7 FOV cones, stopping envelope, and fault controls.
+- **External GPU simulator bridges** (`sim_external/`) — Gazebo Harmonic SDF, CARLA weather/traffic/camera client (`--dry-run` verified), and SUMO Lagos mixed-traffic XMLs.
 - **Interactive cabin HMI simulator** (`hmi/dashboard.html`) matching `03-Cabin.png` & Book 10.
 - **Colab / Kaggle GPU notebook** (`notebooks/silver02_perception_colab.ipynb`) using **Apache-2.0 `RT-DETR` + MIT `YOLOPv2` / `ByteTrack`**.
 - **License-aware open-source stack** → [`docs/OPEN_SOURCE_STACK.md`](docs/OPEN_SOURCE_STACK.md)
 - **Cloud VM vs Colab/Kaggle vs On-Car guide** → [`docs/CLOUD_VS_CAR_GUIDE.md`](docs/CLOUD_VS_CAR_GUIDE.md)
 
-## Quick Start (Verified in Python 3.12 + GCC)
+## Quick Start (Verified in Python 3.12 + GCC + Blender 4.0.2)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Regenerate CAN DBC, full recalculation report, 2D sim traces, and run all 27 tests (incl. GCC C firmware)
+# Regenerate CAN DBC, recalculations, 2D/world sims, and run all 35 tests (incl. GCC C firmware & GLB/XML checks)
 python can/generate_dbc.py
 python -m silver02.engineering.recalculate
 python -m silver02.sim.closed_loop_2d
+python -m silver02.sim.world_sim
 pytest
 ```
 

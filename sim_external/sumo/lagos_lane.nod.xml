@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Silver 02 (A01) — SUMO Lagos Test Corridor Nodes -->
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+  <node id="n_west" x="0.0" y="0.0" type="priority"/>
+  <node id="n_stop_entry" x="80.0" y="0.0" type="priority"/>
+  <node id="n_crossing" x="150.0" y="0.0" type="traffic_light"/>
+  <node id="n_east" x="260.0" y="0.0" type="priority"/>
+</nodes>

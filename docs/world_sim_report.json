@@ -1,0 +1,1099 @@
+{
+  "schema_version": "silver02_world_sim_report_v1",
+  "total_presets": 5,
+  "all_passed": true,
+  "total_collisions": 0,
+  "presets": [
+    {
+      "preset": "sunny_rush_hour",
+      "description": "Dry bright Lagos rush hour with danfo kerb-stop, weaving okada, keke, car, parked van, and traffic light.",
+      "weather_preset": "sunny_lagos",
+      "passed": true,
+      "collision": false,
+      "duration_s": 18.0,
+      "distance_m": 26.01,
+      "max_speed_kmh": 8.65,
+      "end_speed_kmh": 0.0,
+      "min_bumper_clearance_m": 13.74,
+      "min_road_mu": 0.8,
+      "avg_pv_net_w": 60.93,
+      "avg_hvac_load_kw": 0.676,
+      "avg_pack_r_ohm": 0.02196,
+      "avg_camera_visibility": 0.896,
+      "avg_radar_attenuation": 0.003,
+      "max_wind_drag_delta_n": 13.38,
+      "mass_kg": 742.0,
+      "cg_y_m": 0.0,
+      "static_front_share_pct": 48.8,
+      "static_rear_share_pct": 51.2,
+      "ssf_nominal": 1.113,
+      "ssf_effective_min": 1.113,
+      "max_rollover_ratio": 0.0001,
+      "pothole_hits": 0,
+      "max_pothole_g": 0.0,
+      "brake_fade_active_seen": false,
+      "veto_count": 121,
+      "veto_reasons": [
+        "stopping_envelope_4.33m_exceeds_corridor_4.26m"
+      ],
+      "bms_anomaly_count": 0,
+      "bms_anomaly_reasons": [],
+      "fault_snapshots_saved": 0,
+      "states_visited": [
+        "CHECK",
+        "READY",
+        "TRIAL",
+        "STOP"
+      ],
+      "energy_used_wh": 7.61,
+      "solar_in_wh": 0.305,
+      "end_soc_pct": 84.89,
+      "gt_sample_count": 2
+    },
+    {
+      "preset": "heavy_rain_okada_cutin",
+      "description": "Monsoon downpour (mu=0.35, puddle mu=0.25) with weaving okada cutting into ego lane behind parked van.",
+      "weather_preset": "heavy_rain",
+      "passed": true,
+      "collision": false,
+      "duration_s": 16.0,
+      "distance_m": 13.63,
+      "max_speed_kmh": 8.79,
+      "end_speed_kmh": 0.0,
+      "min_bumper_clearance_m": 3.79,
+      "min_road_mu": 0.25,
+      "avg_pv_net_w": 11.23,
+      "avg_hvac_load_kw": 0.169,
+      "avg_pack_r_ohm": 0.02,
+      "avg_camera_visibility": 0.349,
+      "avg_radar_attenuation": 0.207,
+      "max_wind_drag_delta_n": 17.59,
+      "mass_kg": 747.0,
+      "cg_y_m": 0.0,
+      "static_front_share_pct": 48.71,
+      "static_rear_share_pct": 51.29,
+      "ssf_nominal": 1.114,
+      "ssf_effective_min": 1.114,
+      "max_rollover_ratio": 0.0045,
+      "pothole_hits": 0,
+      "max_pothole_g": 0.0,
+      "brake_fade_active_seen": false,
+      "veto_count": 197,
+      "veto_reasons": [
+        "independent_obstacle_channel_blocked"
+      ],
+      "bms_anomaly_count": 0,
+      "bms_anomaly_reasons": [],
+      "fault_snapshots_saved": 0,
+      "states_visited": [
+        "CHECK",
+        "READY",
+        "TRIAL",
+        "STOP"
+      ],
+      "energy_used_wh": 3.5,
+      "solar_in_wh": 0.05,
+      "end_soc_pct": 84.95,
+      "gt_sample_count": 2
+    },
+    {
+      "preset": "night_glare_pedestrian",
+      "description": "Night glare severely degrading cameras while 77 GHz radar catches jaywalking pedestrian emerging from parked van.",
+      "weather_preset": "night_clear",
+      "passed": true,
+      "collision": false,
+      "duration_s": 16.0,
+      "distance_m": 12.6,
+      "max_speed_kmh": 8.82,
+      "end_speed_kmh": 0.0,
+      "min_bumper_clearance_m": 4.83,
+      "min_road_mu": 0.8,
+      "avg_pv_net_w": 0.0,
+      "avg_hvac_load_kw": 0.106,
+      "avg_pack_r_ohm": 0.0205,
+      "avg_camera_visibility": 0.24,
+      "avg_radar_attenuation": 0.02,
+      "max_wind_drag_delta_n": 4.96,
+      "mass_kg": 740.0,
+      "cg_y_m": 0.0,
+      "static_front_share_pct": 48.84,
+      "static_rear_share_pct": 51.16,
+      "ssf_nominal": 1.112,
+      "ssf_effective_min": 1.112,
+      "max_rollover_ratio": 0.0001,
+      "pothole_hits": 0,
+      "max_pothole_g": 0.0,
+      "brake_fade_active_seen": false,
+      "veto_count": 197,
+      "veto_reasons": [
+        "independent_obstacle_channel_blocked"
+      ],
+      "bms_anomaly_count": 0,
+      "bms_anomaly_reasons": [],
+      "fault_snapshots_saved": 0,
+      "states_visited": [
+        "CHECK",
+        "READY",
+        "TRIAL",
+        "STOP"
+      ],
+      "energy_used_wh": 3.28,
+      "solar_in_wh": 0.0,
+      "end_soc_pct": 84.95,
+      "gt_sample_count": 2
+    },
+    {
+      "preset": "private_test_lane_10kmh",
+      "description": "Nominal private mapped Lagos test lane <=10 km/h supervised TRIAL baseline with green signal and clear shoulders.",
+      "weather_preset": "sunny_lagos",
+      "passed": true,
+      "collision": false,
+      "duration_s": 18.0,
+      "distance_m": 41.34,
+      "max_speed_kmh": 8.81,
+      "end_speed_kmh": 8.81,
+      "min_bumper_clearance_m": 40.0,
+      "min_road_mu": 0.8,
+      "avg_pv_net_w": 60.93,
+      "avg_hvac_load_kw": 0.676,
+      "avg_pack_r_ohm": 0.02196,
+      "avg_camera_visibility": 0.896,
+      "avg_radar_attenuation": 0.003,
+      "max_wind_drag_delta_n": 13.44,
+      "mass_kg": 742.0,
+      "cg_y_m": 0.0,
+      "static_front_share_pct": 48.8,
+      "static_rear_share_pct": 51.2,
+      "ssf_nominal": 1.113,
+      "ssf_effective_min": 1.113,
+      "max_rollover_ratio": 0.0001,
+      "pothole_hits": 0,
+      "max_pothole_g": 0.0,
+      "brake_fade_active_seen": false,
+      "veto_count": 0,
+      "veto_reasons": [],
+      "bms_anomaly_count": 0,
+      "bms_anomaly_reasons": [],
+      "fault_snapshots_saved": 0,
+      "states_visited": [
+        "CHECK",
+        "READY",
+        "TRIAL"
+      ],
+      "energy_used_wh": 7.55,
+      "solar_in_wh": 0.305,
+      "end_soc_pct": 84.89,
+      "gt_sample_count": 2
+    },
+    {
+      "preset": "fault_stress_test",
+      "description": "Heatwave soak + offset single occupant (+0.33m Y-CG, 25 kg cargo) + pothole + brake fade + BMS thermal spike + door open.",
+      "weather_preset": "heatwave_soak",
+      "passed": true,
+      "collision": false,
+      "duration_s": 16.0,
+      "distance_m": 13.98,
+      "max_speed_kmh": 8.83,
+      "end_speed_kmh": 0.0,
+      "min_bumper_clearance_m": 13.83,
+      "min_road_mu": 0.25,
+      "avg_pv_net_w": 66.38,
+      "avg_hvac_load_kw": 1.414,
+      "avg_pack_r_ohm": 0.02448,
+      "avg_camera_visibility": 0.786,
+      "avg_radar_attenuation": 0.007,
+      "max_wind_drag_delta_n": 5.92,
+      "mass_kg": 682.0,
+      "cg_y_m": 0.0436,
+      "static_front_share_pct": 49.22,
+      "static_rear_share_pct": 50.78,
+      "ssf_nominal": 1.163,
+      "ssf_effective_min": 1.085,
+      "max_rollover_ratio": 0.0,
+      "pothole_hits": 12,
+      "max_pothole_g": 1.77,
+      "brake_fade_active_seen": true,
+      "veto_count": 180,
+      "veto_reasons": [
+        "door_unconfirmed_camera_occlusion_risk"
+      ],
+      "bms_anomaly_count": 200,
+      "bms_anomaly_reasons": [
+        "thermal_spike_guard"
+      ],
+      "fault_snapshots_saved": 2,
+      "states_visited": [
+        "CHECK",
+        "READY",
+        "TRIAL",
+        "STOP"
+      ],
+      "energy_used_wh": 9.17,
+      "solar_in_wh": 0.295,
+      "end_soc_pct": 84.87,
+      "gt_sample_count": 2
+    }
+  ],
+  "sample_rtdetr_gt": {
+    "sunny_rush_hour": {
+      "format": "rtdetr_yolopv2_bytetrack_v1",
+      "frame_index": 120,
+      "timestamp_s": 6.0,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "camera_id": "C1_forward",
+      "class_map": {
+        "0": "car",
+        "1": "okada",
+        "2": "danfo_bus",
+        "3": "keke",
+        "4": "pedestrian",
+        "5": "parked_van"
+      },
+      "weather": {
+        "preset": "sunny_lagos",
+        "rain_intensity": 0.0,
+        "camera_visibility": 0.8959,
+        "radar_attenuation": 0.003,
+        "road_mu": 0.8
+      },
+      "rtdetr_boxes": [
+        {
+          "track_id": 1,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "xywh_norm": [
+            0.73526,
+            0.51699,
+            0.18048,
+            0.49626
+          ],
+          "xyxy_px": [
+            1238.4,
+            290.4,
+            1585.0,
+            826.3
+          ],
+          "distance_m": 4.2,
+          "visibility": "full"
+        },
+        {
+          "track_id": 2,
+          "class_id": 2,
+          "class_name": "danfo_bus",
+          "xywh_norm": [
+            0.54461,
+            0.49199,
+            0.0747,
+            0.13186
+          ],
+          "xyxy_px": [
+            973.9,
+            460.1,
+            1117.4,
+            602.6
+          ],
+          "distance_m": 18.23,
+          "visibility": "full"
+        },
+        {
+          "track_id": 3,
+          "class_id": 1,
+          "class_name": "okada",
+          "xywh_norm": [
+            0.4816,
+            0.48919,
+            0.00953,
+            0.03024
+          ],
+          "xyxy_px": [
+            915.5,
+            512.0,
+            933.8,
+            544.7
+          ],
+          "distance_m": 38.64,
+          "visibility": "full"
+        },
+        {
+          "track_id": 4,
+          "class_id": 3,
+          "class_name": "keke",
+          "xywh_norm": [
+            0.49907,
+            0.48279,
+            0.01214,
+            0.04039
+          ],
+          "xyxy_px": [
+            946.6,
+            499.6,
+            969.9,
+            543.2
+          ],
+          "distance_m": 40.33,
+          "visibility": "full"
+        },
+        {
+          "track_id": 5,
+          "class_id": 0,
+          "class_name": "car",
+          "xywh_norm": [
+            0.4838,
+            0.4831,
+            0.01441,
+            0.02706
+          ],
+          "xyxy_px": [
+            915.1,
+            507.1,
+            942.7,
+            536.4
+          ],
+          "distance_m": 50.01,
+          "visibility": "full"
+        },
+        {
+          "track_id": 6,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "xywh_norm": [
+            0.2718,
+            0.59876,
+            0.07903,
+            0.37383
+          ],
+          "xyxy_px": [
+            446.0,
+            444.8,
+            597.7,
+            848.5
+          ],
+          "distance_m": 6.25,
+          "visibility": "full"
+        }
+      ],
+      "boxes_3d": [
+        {
+          "track_id": 1,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "box_3d": [
+            3.132,
+            -2.8,
+            1.2,
+            5.0,
+            2.1,
+            2.4,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 2,
+          "class_id": 2,
+          "class_name": "danfo_bus",
+          "box_3d": [
+            18.128,
+            -1.896,
+            1.075,
+            4.8,
+            1.95,
+            2.15,
+            0.2345
+          ],
+          "velocity_xy_m_s": [
+            2.931,
+            0.7
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 3,
+          "class_id": 1,
+          "class_name": "okada",
+          "box_3d": [
+            38.592,
+            1.965,
+            0.625,
+            2.0,
+            0.8,
+            1.25,
+            0.1585
+          ],
+          "velocity_xy_m_s": [
+            5.2,
+            0.831
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 4,
+          "class_id": 3,
+          "class_name": "keke",
+          "box_3d": [
+            40.332,
+            0.1,
+            0.875,
+            2.7,
+            1.3,
+            1.75,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            4.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 5,
+          "class_id": 0,
+          "class_name": "car",
+          "box_3d": [
+            49.962,
+            2.2,
+            0.725,
+            4.2,
+            1.8,
+            1.45,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            4.6,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 6,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "box_3d": [
+            5.632,
+            2.7,
+            0.85,
+            0.55,
+            0.55,
+            1.7,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        }
+      ],
+      "drivable_lane_poly_px": [
+        [
+          1592.4,
+          1080.0
+        ],
+        [
+          327.6,
+          1080.0
+        ],
+        [
+          917.2,
+          564.5
+        ],
+        [
+          1002.8,
+          564.5
+        ]
+      ],
+      "traffic_lights": [
+        {
+          "stop_line_x_m": 32.0,
+          "y_m": 1.85,
+          "state": "green"
+        }
+      ]
+    },
+    "heavy_rain_okada_cutin": {
+      "format": "rtdetr_yolopv2_bytetrack_v1",
+      "frame_index": 107,
+      "timestamp_s": 5.35,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "camera_id": "C1_forward",
+      "class_map": {
+        "0": "car",
+        "1": "okada",
+        "2": "danfo_bus",
+        "3": "keke",
+        "4": "pedestrian",
+        "5": "parked_van"
+      },
+      "weather": {
+        "preset": "heavy_rain",
+        "rain_intensity": 0.92,
+        "camera_visibility": 0.3491,
+        "radar_attenuation": 0.2072,
+        "road_mu": 0.25
+      },
+      "rtdetr_boxes": [
+        {
+          "track_id": 10,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "xywh_norm": [
+            0.70349,
+            0.51237,
+            0.16136,
+            0.44534
+          ],
+          "xyxy_px": [
+            1195.8,
+            312.9,
+            1505.6,
+            793.8
+          ],
+          "distance_m": 4.51,
+          "visibility": "partial"
+        },
+        {
+          "track_id": 11,
+          "class_id": 1,
+          "class_name": "okada",
+          "xywh_norm": [
+            0.42683,
+            0.56771,
+            0.05292,
+            0.15982
+          ],
+          "xyxy_px": [
+            768.7,
+            526.8,
+            870.3,
+            699.4
+          ],
+          "distance_m": 9.66,
+          "visibility": "partial"
+        },
+        {
+          "track_id": 12,
+          "class_id": 2,
+          "class_name": "danfo_bus",
+          "xywh_norm": [
+            0.47725,
+            0.47792,
+            0.01933,
+            0.04819
+          ],
+          "xyxy_px": [
+            897.8,
+            490.1,
+            934.9,
+            542.2
+          ],
+          "distance_m": 42.59,
+          "visibility": "partial"
+        }
+      ],
+      "boxes_3d": [
+        {
+          "track_id": 10,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "box_3d": [
+            3.611,
+            -2.7,
+            1.2,
+            5.0,
+            2.1,
+            2.4,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 11,
+          "class_id": 1,
+          "class_name": "okada",
+          "box_3d": [
+            9.501,
+            1.742,
+            0.625,
+            2.0,
+            0.8,
+            1.25,
+            0.4079
+          ],
+          "velocity_xy_m_s": [
+            0.35,
+            0.216
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 12,
+          "class_id": 2,
+          "class_name": "danfo_bus",
+          "box_3d": [
+            42.511,
+            2.6,
+            1.075,
+            4.8,
+            1.95,
+            2.15,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            3.5,
+            0.0
+          ],
+          "occluded": false
+        }
+      ],
+      "drivable_lane_poly_px": [
+        [
+          1592.4,
+          1080.0
+        ],
+        [
+          327.6,
+          1080.0
+        ],
+        [
+          917.2,
+          564.5
+        ],
+        [
+          1002.8,
+          564.5
+        ]
+      ],
+      "traffic_lights": []
+    },
+    "night_glare_pedestrian": {
+      "format": "rtdetr_yolopv2_bytetrack_v1",
+      "frame_index": 107,
+      "timestamp_s": 5.35,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "camera_id": "C1_forward",
+      "class_map": {
+        "0": "car",
+        "1": "okada",
+        "2": "danfo_bus",
+        "3": "keke",
+        "4": "pedestrian",
+        "5": "parked_van"
+      },
+      "weather": {
+        "preset": "night_clear",
+        "rain_intensity": 0.0,
+        "camera_visibility": 0.2402,
+        "radar_attenuation": 0.0204,
+        "road_mu": 0.8
+      },
+      "rtdetr_boxes": [
+        {
+          "track_id": 20,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "xywh_norm": [
+            0.77897,
+            0.5,
+            0.44207,
+            1.0
+          ],
+          "xyxy_px": [
+            1071.2,
+            0.0,
+            1920.0,
+            1080.0
+          ],
+          "distance_m": 5.96,
+          "visibility": "partial"
+        },
+        {
+          "track_id": 21,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "xywh_norm": [
+            0.58727,
+            0.53628,
+            0.03103,
+            0.19224
+          ],
+          "xyxy_px": [
+            1097.8,
+            475.4,
+            1157.3,
+            683.0
+          ],
+          "distance_m": 9.56,
+          "visibility": "occluded"
+        }
+      ],
+      "boxes_3d": [
+        {
+          "track_id": 20,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "box_3d": [
+            5.557,
+            -2.15,
+            1.2,
+            5.0,
+            2.1,
+            2.4,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 21,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "box_3d": [
+            9.357,
+            -1.96,
+            0.85,
+            0.55,
+            0.55,
+            1.7,
+            1.5708
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            1.45
+          ],
+          "occluded": true
+        }
+      ],
+      "drivable_lane_poly_px": [
+        [
+          1592.4,
+          1080.0
+        ],
+        [
+          327.6,
+          1080.0
+        ],
+        [
+          917.2,
+          564.5
+        ],
+        [
+          1002.8,
+          564.5
+        ]
+      ],
+      "traffic_lights": []
+    },
+    "private_test_lane_10kmh": {
+      "format": "rtdetr_yolopv2_bytetrack_v1",
+      "frame_index": 120,
+      "timestamp_s": 6.0,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "camera_id": "C1_forward",
+      "class_map": {
+        "0": "car",
+        "1": "okada",
+        "2": "danfo_bus",
+        "3": "keke",
+        "4": "pedestrian",
+        "5": "parked_van"
+      },
+      "weather": {
+        "preset": "sunny_lagos",
+        "rain_intensity": 0.0,
+        "camera_visibility": 0.8959,
+        "radar_attenuation": 0.003,
+        "road_mu": 0.8
+      },
+      "rtdetr_boxes": [
+        {
+          "track_id": 30,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "xywh_norm": [
+            0.66222,
+            0.50294,
+            0.18238,
+            0.34319
+          ],
+          "xyxy_px": [
+            1096.4,
+            357.8,
+            1446.5,
+            728.5
+          ],
+          "distance_m": 10.53,
+          "visibility": "full"
+        },
+        {
+          "track_id": 31,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "xywh_norm": [
+            0.42528,
+            0.50544,
+            0.01635,
+            0.10298
+          ],
+          "xyxy_px": [
+            800.8,
+            490.3,
+            832.2,
+            601.5
+          ],
+          "distance_m": 16.3,
+          "visibility": "full"
+        },
+        {
+          "track_id": 32,
+          "class_id": 3,
+          "class_name": "keke",
+          "xywh_norm": [
+            0.47589,
+            0.48125,
+            0.01188,
+            0.03562
+          ],
+          "xyxy_px": [
+            902.3,
+            500.5,
+            925.1,
+            539.0
+          ],
+          "distance_m": 45.46,
+          "visibility": "full"
+        }
+      ],
+      "boxes_3d": [
+        {
+          "track_id": 30,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "box_3d": [
+            10.002,
+            -3.3,
+            1.2,
+            5.0,
+            2.1,
+            2.4,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 31,
+          "class_id": 4,
+          "class_name": "pedestrian",
+          "box_3d": [
+            16.002,
+            3.1,
+            0.85,
+            0.55,
+            0.55,
+            1.7,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 32,
+          "class_id": 3,
+          "class_name": "keke",
+          "box_3d": [
+            45.362,
+            3.0,
+            0.875,
+            2.7,
+            1.3,
+            1.75,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            3.2,
+            0.0
+          ],
+          "occluded": false
+        }
+      ],
+      "drivable_lane_poly_px": [
+        [
+          1592.4,
+          1080.0
+        ],
+        [
+          327.6,
+          1080.0
+        ],
+        [
+          917.2,
+          564.5
+        ],
+        [
+          1002.8,
+          564.5
+        ]
+      ],
+      "traffic_lights": [
+        {
+          "stop_line_x_m": 55.0,
+          "y_m": 1.85,
+          "state": "green"
+        }
+      ]
+    },
+    "fault_stress_test": {
+      "format": "rtdetr_yolopv2_bytetrack_v1",
+      "frame_index": 107,
+      "timestamp_s": 5.35,
+      "image_size": [
+        1920,
+        1080
+      ],
+      "camera_id": "C1_forward",
+      "class_map": {
+        "0": "car",
+        "1": "okada",
+        "2": "danfo_bus",
+        "3": "keke",
+        "4": "pedestrian",
+        "5": "parked_van"
+      },
+      "weather": {
+        "preset": "heatwave_soak",
+        "rain_intensity": 0.0,
+        "camera_visibility": 0.7882,
+        "radar_attenuation": 0.0066,
+        "road_mu": 0.8
+      },
+      "rtdetr_boxes": [
+        {
+          "track_id": 40,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "xywh_norm": [
+            0.57118,
+            0.48726,
+            0.07742,
+            0.17808
+          ],
+          "xyxy_px": [
+            1022.4,
+            430.1,
+            1171.0,
+            622.4
+          ],
+          "distance_m": 15.84,
+          "visibility": "full"
+        },
+        {
+          "track_id": 41,
+          "class_id": 0,
+          "class_name": "car",
+          "xywh_norm": [
+            0.5,
+            0.50397,
+            0.0349,
+            0.06939
+          ],
+          "xyxy_px": [
+            926.5,
+            506.8,
+            993.5,
+            581.8
+          ],
+          "distance_m": 21.62,
+          "visibility": "full"
+        }
+      ],
+      "boxes_3d": [
+        {
+          "track_id": 40,
+          "class_id": 5,
+          "class_name": "parked_van",
+          "box_3d": [
+            15.624,
+            -2.6,
+            1.2,
+            5.0,
+            2.1,
+            2.4,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        },
+        {
+          "track_id": 41,
+          "class_id": 0,
+          "class_name": "car",
+          "box_3d": [
+            21.624,
+            0.0,
+            0.725,
+            4.2,
+            1.8,
+            1.45,
+            0.0
+          ],
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "occluded": false
+        }
+      ],
+      "drivable_lane_poly_px": [
+        [
+          1592.4,
+          1080.0
+        ],
+        [
+          327.6,
+          1080.0
+        ],
+        [
+          917.2,
+          564.5
+        ],
+        [
+          1002.8,
+          564.5
+        ]
+      ],
+      "traffic_lights": []
+    }
+  }
+}

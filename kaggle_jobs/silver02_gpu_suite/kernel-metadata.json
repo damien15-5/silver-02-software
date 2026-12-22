@@ -1,0 +1,19 @@
+{
+  "id": "ezeanidamien/silver02-gpu-suite",
+  "title": "silver02 gpu suite",
+  "code_file": "silver02_gpu_suite.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "trainingdatapro/roads-segmentation-dataset",
+    "bertnardomariouskono/electric-vehicle-ev-battery-degradation-and-charge",
+    "yashxss/nasa-battery-cycle-level-dataset"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

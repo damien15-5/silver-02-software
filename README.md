@@ -12,20 +12,32 @@
 - **Semantic CAN DBC** (`can/silver02.dbc`, `can/generate_dbc.py`) — 8 messages validated with `cantools`.
 - **ROS 2 Humble bringup** (`ros2_ws/src/silver02_bringup/`) — exact `silver02.urdf` (7 cameras + 5 radars + IMU), `robot_localization` EKF config, `Nav2` Ackermann config, launch file.
 - **Physics simulator & Range ML baseline** (`silver02/engineering/physics_sim.py`, `silver02/ml/range_soc_baseline.py`).
+- **Embedded C firmware (PlatformIO-ready, STM32 & ESP32)** (`firmware/vcu_stm32/`, `firmware/safety_monitor/`) — compiled cleanly with `gcc -Wall -Wextra -Werror -O2` and verified against E10/E12/E19 tests (`firmware/tests/test_firmware.c`).
+- **Full 2D closed-loop autonomy simulator** (`silver02/sim/closed_loop_2d.py`, `hmi/sim_2d_replay.html`) — 8/8 scenarios passed with **0 collisions** (nominal straight, tight 5 m curve, emerging pedestrian, wet stop, door open, heartbeat loss, sensor dropout, geofence exit).
+- **Real Battery SoH/RUL ML & BMS Anomaly Detector** (`silver02/ml/bms_soh_and_anomaly.py`, `docs/ml_battery_report.json`) — trained on Apache-2.0 Kaggle datasets (`nasa-battery-cycle-level-dataset`: **R² 0.9731 SoH / 0.9881 RUL**; `ev-battery-degradation-and-charge` LFP slice: **R² 0.9679, MAE 0.321%**).
+- **Ready-to-push Kaggle GPU Suite** (`kaggle_jobs/silver02_gpu_suite/`) — Apache-2.0 `RT-DETR` FP32/FP16 latency benchmark vs E14 50 ms budget + battery ML + 500-trip Monte-Carlo sim.
 - **Interactive cabin HMI simulator** (`hmi/dashboard.html`) matching `03-Cabin.png` & Book 10.
 - **Colab / Kaggle GPU notebook** (`notebooks/silver02_perception_colab.ipynb`) using **Apache-2.0 `RT-DETR` + MIT `YOLOPv2` / `ByteTrack`**.
 - **License-aware open-source stack** → [`docs/OPEN_SOURCE_STACK.md`](docs/OPEN_SOURCE_STACK.md)
 - **Cloud VM vs Colab/Kaggle vs On-Car guide** → [`docs/CLOUD_VS_CAR_GUIDE.md`](docs/CLOUD_VS_CAR_GUIDE.md)
 
-## Quick Start (Verified in Python 3.12)
+## Quick Start (Verified in Python 3.12 + GCC)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-# Regenerate CAN DBC, full recalculation report, and run all 24 tests (incl. E19 fault injection)
+# Regenerate CAN DBC, full recalculation report, 2D sim traces, and run all 27 tests (incl. GCC C firmware)
 python can/generate_dbc.py
 python -m silver02.engineering.recalculate
+python -m silver02.sim.closed_loop_2d
 pytest
+```
+
+### Push Kaggle GPU Job (once your Kaggle account clears the new-account cooldown)
+```bash
+kaggle kernels push -p kaggle_jobs/silver02_gpu_suite
+kaggle kernels status <username>/silver02-gpu-suite
+kaggle kernels output <username>/silver02-gpu-suite -p outputs/
 ```
 
 ## Key Safety & Architecture Rules (from Silver 02 A01)

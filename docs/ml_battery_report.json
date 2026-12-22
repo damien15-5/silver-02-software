@@ -1,0 +1,29 @@
+{
+  "nasa_battery": {
+    "rows": 1415,
+    "soh_mae": 0.00899,
+    "soh_r2": 0.9731,
+    "rul_mae_cycles": 2.58,
+    "rul_r2": 0.9881
+  },
+  "ev_degradation_lfp": {
+    "total_rows": 10000,
+    "lfp_rows": 3980,
+    "soh_pct_mae": 0.321,
+    "soh_pct_r2": 0.9679
+  },
+  "anomaly_checks": {
+    "nominal": [
+      false,
+      "nominal"
+    ],
+    "thermal_spike": [
+      true,
+      "thermal_spike_guard"
+    ],
+    "cell_sag": [
+      true,
+      "cell_imbalance_guard"
+    ]
+  }
+}

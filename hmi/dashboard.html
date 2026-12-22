@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Silver 02 — Cabin HMI & Virtual VCU Simulator</title>
+<style>
+  :root {
+    --bg: #0c1015;
+    --panel: #141a22;
+    --panel2: #1b232e;
+    --line: rgba(255,255,255,0.08);
+    --text: #eef2f6;
+    --muted: #8b98a8;
+    --teal: #18b8a8;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1d2633 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .shell { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .header { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 18px; font-weight: 700; letter-spacing: 0.14em; }
+  .brand span { color: var(--teal); }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
+  .dash {
+    background: linear-gradient(180deg, #18202b 0%, #0f141b 100%);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr 1fr 0.65fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .dash { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cluster { border-color: rgba(24,184,168,0.45); }
+  .tag { font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; display:flex; justify-content:space-between; }
+  .speed { font-size: 56px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit { font-size: 12px; color: var(--muted); }
+  .state-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; letter-spacing: 0.08em; }
+  .s-OFF,.s-CHECK { background: #26303d; color: #cbd5e1; }
+  .s-READY { background: rgba(34,197,94,0.18); color: var(--green); }
+  .s-MANUAL { background: rgba(24,184,168,0.2); color: var(--teal); }
+  .s-TRIAL { background: rgba(59,130,246,0.25); color: #60a5fa; }
+  .s-STOP { background: rgba(239,68,68,0.25); color: var(--red); }
+  .s-CHARGE { background: rgba(245,158,11,0.22); color: var(--amber); }
+  .gears { display: flex; gap: 6px; margin-top: 8px; }
+  .gear { padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--muted); border: 1px solid var(--line); }
+  .gear.active { background: var(--teal); color: #051110; border-color: var(--teal); }
+  .bar { height: 8px; background: #232c39; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar > div { height: 100%; background: var(--teal); transition: width 0.15s; }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .kv b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .map-svg, .cam-svg { width: 100%; height: 130px; border-radius: 12px; background: #0e1720; border: 1px solid var(--line); }
+  .fault-banner {
+    display: none; background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5);
+    color: #fecaca; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  }
+  .controls {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--teal); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button:hover { border-color: var(--teal); }
+  button.danger { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+  button.primary { background: var(--teal); color: #041312; border-color: var(--teal); }
+  .note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="header">
+    <div class="brand">SILVER <span>02</span> &nbsp;CABIN HMI</div>
+    <div class="pill">A01 E10/E12/E14 Live Simulator &bull; Lagos</div>
+  </div>
+
+  <div id="faultBanner" class="fault-banner"></div>
+
+  <!-- Curved dash matching 03-Cabin.png & Book 10 -->
+  <div class="dash">
+    <!-- Independently monitored critical cluster -->
+    <div class="card cluster">
+      <div class="tag"><span>Critical Cluster (Indep. Rail)</span><span id="stateBadge" class="state-badge s-OFF">OFF</span></div>
+      <div>
+        <div class="speed" id="spdVal">0.0</div>
+        <div class="unit">km/h &bull; <span id="spdLimit">Manual cap 45 km/h</span></div>
+        <div class="gears">
+          <div class="gear active" id="gN">N</div>
+          <div class="gear" id="gD">D</div>
+          <div class="gear" id="gR">R</div>
+        </div>
+      </div>
+      <div>
+        <div class="kv"><span>Battery SoC (6.79 kWh)</span><b id="socVal">85.0%</b></div>
+        <div class="bar"><div id="socBar" style="width:85%"></div></div>
+        <div class="kv"><span>Est. Range @ 130 Wh/km</span><b id="rngVal">44.4 km</b></div>
+        <div class="kv"><span>Motor Torque / Stop Dist</span><b><span id="tqVal">0.0</span> Nm &bull; <span id="stopVal">2.0</span> m</b></div>
+      </div>
+    </div>
+
+    <!-- Center Map -->
+    <div class="card">
+      <div class="tag"><span>Map (MapLibre / Offline PMTiles)</span><span id="geoLabel" style="color:var(--green)">In geofence</span></div>
+      <svg class="map-svg" viewBox="0 0 260 130">
+        <rect width="260" height="130" fill="#0d1822"/>
+        <path d="M0 95 Q80 70 150 85 T260 45" stroke="#22374a" stroke-width="18" fill="none"/>
+        <path d="M0 95 Q80 70 150 85 T260 45" stroke="#18b8a8" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+        <circle cx="115" cy="79" r="7" fill="#18b8a8" opacity="0.25"/>
+        <polygon points="115,69 109,84 115,80 121,84" fill="#18b8a8"/>
+        <text x="10" y="18" fill="#8b98a8" font-size="10">Victoria Island &rarr; Private Test Lane</text>
+      </svg>
+      <div class="kv"><span>Solar D11 (8 panels)</span><b id="pvVal">92 W (+1.4 km/day)</b></div>
+      <div class="kv"><span>Pack V / I (102.4 V nom)</span><b id="viVal">102.4 V &bull; 14.6 A</b></div>
+    </div>
+
+    <!-- Rear / Low-Speed Camera -->
+    <div class="card">
+      <div class="tag"><span id="camTitle">C7 Rear Cam (GStreamer)</span><span id="camStatus" style="color:var(--green)">LIVE 30 fps</span></div>
+      <svg class="cam-svg" viewBox="0 0 260 130" id="camSvg">
+        <rect width="260" height="130" fill="#141a21"/>
+        <polygon points="35,130 95,45 165,45 225,130" fill="#1c242e"/>
+        <line x1="55" y1="125" x2="105" y2="55" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="205" y1="125" x2="155" y2="55" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="78" y1="98" x2="182" y2="98" stroke="#ef4444" stroke-width="2"/>
+        <line x1="90" y1="78" x2="170" y2="78" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text id="camWarn" x="130" y="65" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700"></text>
+      </svg>
+      <div class="kv"><span>C5/C6 Door Occlusion</span><b id="doorOcc">Clear (closed)</b></div>
+      <div class="kv"><span>Clear Corridor vs Stop Env</span><b id="corrVal">18.0 / 2.0 m</b></div>
+    </div>
+
+    <!-- Weather Widget (with data age per Book 10) -->
+    <div class="card">
+      <div class="tag"><span>Weather</span><span style="color:var(--amber)">4m old</span></div>
+      <div style="text-align:center;margin:auto 0;">
+        <div style="font-size:34px;font-weight:700;">29&deg;C</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Lagos &bull; Partly Cloudy</div>
+        <div style="font-size:11px;color:var(--teal);margin-top:6px;">Open-Meteo (cached)</div>
+      </div>
+      <div class="kv"><span>Wet Grip Mode</span><b id="gripVal">Dry</b></div>
+    </div>
+  </div>
+
+  <!-- Interactive Virtual Driver & Fault Injection Controls -->
+  <div class="controls">
+    <div class="ctrl">
+      <label><span>Thumb Rocker (A/B)</span><b id="rkLbl">0%</b></label>
+      <input id="rocker" type="range" min="0" max="100" value="0" />
+      <label style="margin-top:8px;"><span>Hand Brake Paddle</span><b id="bkLbl">0%</b></label>
+      <input id="brake" type="range" min="0" max="100" value="0" />
+    </div>
+    <div class="ctrl">
+      <label><span>Clear Corridor Ahead (m)</span><b id="crLbl">18.0 m</b></label>
+      <input id="corridor" type="range" min="1" max="30" step="0.5" value="18" />
+      <label style="margin-top:8px;"><span>Fault / Interlock Simulation</span></label>
+      <div class="btn-row">
+        <button id="btnKey" class="primary">Key ON</button>
+        <button id="btnReady">Auth READY</button>
+        <button id="btnD">Gear D</button>
+        <button id="btnR">Gear R</button>
+        <button id="btnTrial">TRIAL (&le;10)</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span>Inject E19 Hazards</span></label>
+      <div class="btn-row">
+        <button id="btnDoor">Toggle Door</button>
+        <button id="btnPlug">Charge Plug</button>
+        <button id="btnCam">Stale Cam</button>
+        <button id="btnWet">Wet Road</button>
+        <button id="btnEstop" class="danger">E-STOP</button>
+        <button id="btnReset">Reset</button>
+      </div>
+      <p class="note" style="margin-top:8px;">
+        Follows E10 rules: brake cancels torque, door/plug inhibits drive, reverse requires stop + brake, TRIAL caps &le;10 km/h and vetoes if stopping corridor &lt; d=vt+v&sup2;/2a+2m.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = {
+  state: "OFF", keyOn: false, auth: false, gear: "N",
+  speedKmh: 0, soc: 0.85, torque: 0,
+  doorsLatched: true, plugged: false, camLive: true, wet: false, estop: false,
+  trialReq: false, fault: ""
+};
+const $ = id => document.getElementById(id);
+
+function setFault(msg) { S.fault = msg; }
+
+function stopDist(kmh, delay=0.25, decel=1.5, buf=2.0) {
+  const v = kmh / 3.6;
+  return v * delay + (v * v) / (2 * decel) + buf;
+}
+
+function tick() {
+  const rk = Number($("rocker").value) / 100;
+  const bk = Number($("brake").value) / 100;
+  const corr = Number($("corridor").value);
+  const brakeActive = bk > 0.05;
+  const rockerNeutral = rk <= 0.05;
+
+  if (S.estop) { S.state = "STOP"; S.trialReq = false; setFault("Emergency stop pressed — drive cut. Release & Reset at standstill."); }
+  else if (S.plugged) { S.state = "CHARGE"; S.trialReq = false; S.torque = 0; setFault("Charge plug connected — driving locked out."); }
+  else if (!S.keyOn) { S.state = "OFF"; S.trialReq = false; S.torque = 0; S.fault = ""; }
+  else {
+    if (S.state === "OFF" || S.state === "CHARGE") { S.state = "CHECK"; S.fault = ""; }
+    if (S.state === "CHECK" && S.auth && brakeActive && rockerNeutral && S.doorsLatched) {
+      S.state = "READY"; S.fault = "";
+    }
+    if (!S.doorsLatched && (S.state === "MANUAL" || S.state === "TRIAL")) {
+      S.state = "STOP"; S.trialReq = false; setFault("Door open or latch unconfirmed — drive stopped (C5/C6 occlusion risk).");
+    }
+    if (S.state === "TRIAL") {
+      const sd = stopDist(S.speedKmh);
+      if (sd > corr || !S.camLive) {
+        S.state = "STOP"; S.trialReq = false;
+        setFault(!S.camLive ? "Stale camera feed — Safety Monitor vetoed TRIAL." : `Stopping envelope ${sd.toFixed(1)}m exceeds corridor ${corr.toFixed(1)}m — vetoed!`);
+      }
+    }
+  }
+
+  // Torque & physics step (dt=0.1s)
+  const cap = S.state === "TRIAL" ? 10 : (S.gear === "R" ? 8 : 45);
+  let targetTq = 0;
+  if ((S.state === "MANUAL" || S.state === "TRIAL") && !brakeActive) {
+    const demand = S.state === "TRIAL" ? Math.min(0.45, Math.max(0, (corr - 5.3) * 0.08)) : rk;
+    targetTq = demand * 55 * (S.wet ? 0.65 : 1.0);
+    if (S.speedKmh >= cap) targetTq = 0;
+  } else if (brakeActive && rk > 0.05 && (S.state === "MANUAL" || S.state === "TRIAL")) {
+    setFault("Brake and rocker pressed together — brake priority active (0 Nm).");
+  }
+  S.torque = targetTq;
+  const fMotor = (S.torque * 10 * 0.94) / 0.275;
+  const v = S.speedKmh / 3.6;
+  const fResist = 742 * 9.81 * 0.015 + 0.5 * 1.2 * 0.72 * v * v + bk * 742 * 5.88;
+  const netA = (fMotor - (v > 0.05 ? fResist : 0)) / 742;
+  let vNext = Math.max(0, Math.min(cap / 3.6, v + (S.state === "STOP" ? -1.8 : netA) * 0.1));
+  if (S.state === "OFF" || S.state === "READY" || S.state === "CHARGE") vNext = Math.max(0, v - 1.5 * 0.1);
+  S.speedKmh = vNext * 3.6;
+
+  const powerKw = (S.torque * (vNext / 0.275 * 10)) / 1000 / 0.88 + 1.5;
+  S.soc = Math.max(0.05, S.soc - (powerKw * 0.1 / 3600) / 6.789);
+  const packI = (powerKw * 1000) / 102.4;
+  const sd = stopDist(S.speedKmh);
+
+  // Render UI
+  $("spdVal").textContent = S.speedKmh.toFixed(1);
+  $("spdLimit").textContent = S.state === "TRIAL" ? "TRIAL cap 10 km/h" : (S.gear === "R" ? "Reverse cap 8 km/h" : "Manual cap 45 km/h");
+  const sb = $("stateBadge");
+  sb.textContent = S.state; sb.className = "state-badge s-" + S.state;
+  ["N","D","R"].forEach(g => $("g"+g).classList.toggle("active", S.gear === g));
+  $("socVal").textContent = (S.soc * 100).toFixed(1) + "%";
+  $("socBar").style.width = (S.soc * 100) + "%";
+  $("rngVal").textContent = ((S.soc * 6789.12) / 130).toFixed(1) + " km";
+  $("tqVal").textContent = S.torque.toFixed(1);
+  $("stopVal").textContent = sd.toFixed(1);
+  $("viVal").textContent = `${(102.4 - packI * 0.02).toFixed(1)} V \u2022 ${packI.toFixed(1)} A`;
+  $("rkLbl").textContent = Math.round(rk*100) + "%";
+  $("bkLbl").textContent = Math.round(bk*100) + "%";
+  $("crLbl").textContent = corr.toFixed(1) + " m";
+  $("corrVal").textContent = `${corr.toFixed(1)} / ${sd.toFixed(1)} m`;
+  $("doorOcc").textContent = S.doorsLatched ? "Clear (closed)" : "OCCLUDED (open!)";
+  $("doorOcc").style.color = S.doorsLatched ? "var(--green)" : "var(--red)";
+  $("gripVal").textContent = S.wet ? "Wet TCS" : "Dry";
+  $("camTitle").textContent = S.gear === "R" ? "C7 Rear Cam (ENLARGED)" : "C7 Rear Cam (GStreamer)";
+  $("camStatus").textContent = S.camLive ? "LIVE 30 fps" : "STALE / LOST";
+  $("camStatus").style.color = S.camLive ? "var(--green)" : "var(--red)";
+  $("camWarn").textContent = S.camLive ? "" : "CAMERA FEED LOST";
+
+  const fb = $("faultBanner");
+  if (S.fault) { fb.style.display = "block"; fb.textContent = S.fault; }
+  else { fb.style.display = "none"; }
+}
+
+$("btnKey").onclick = () => { S.keyOn = !S.keyOn; $("btnKey").textContent = S.keyOn ? "Key ON" : "Key OFF"; };
+$("btnReady").onclick = () => { S.auth = true; $("brake").value = 30; $("rocker").value = 0; S.keyOn = true; S.state = "CHECK"; };
+$("btnD").onclick = () => { if (S.state === "READY" && S.speedKmh < 0.5) { S.gear = "D"; S.state = "MANUAL"; S.fault = ""; } else setFault("Enter READY with brake before selecting D."); };
+$("btnR").onclick = () => { if (S.speedKmh > 0.5) setFault("Cannot shift to R while moving."); else if (Number($("brake").value) < 5) setFault("Hold brake to select R."); else { S.gear = "R"; S.state = "MANUAL"; S.fault = ""; } };
+$("btnTrial").onclick = () => {
+  if (S.speedKmh > 0.2) setFault("E10: Automation takeover rejected while moving!");
+  else if (!S.doorsLatched || !S.camLive || S.plugged || S.estop) setFault("TRIAL blocked — check doors, camera, plug, E-stop.");
+  else { S.state = "TRIAL"; S.gear = "D"; S.trialReq = true; $("brake").value = 0; S.fault = ""; }
+};
+$("btnDoor").onclick = () => { S.doorsLatched = !S.doorsLatched; };
+$("btnPlug").onclick = () => { S.plugged = !S.plugged; };
+$("btnCam").onclick = () => { S.camLive = !S.camLive; };
+$("btnWet").onclick = () => { S.wet = !S.wet; };
+$("btnEstop").onclick = () => { S.estop = !S.estop; };
+$("btnReset").onclick = () => { S.estop = false; S.plugged = false; S.doorsLatched = true; S.camLive = true; S.wet = false; S.speedKmh = 0; S.gear = "N"; $("rocker").value = 0; $("brake").value = 30; S.state = S.keyOn ? "CHECK" : "OFF"; S.fault = ""; };
+
+setInterval(tick, 100);
+tick();
+</script>
+</body>
+</html>

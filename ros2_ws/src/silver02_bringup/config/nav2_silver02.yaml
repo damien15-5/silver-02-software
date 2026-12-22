@@ -1,0 +1,28 @@
+# Nav2 Ackermann-friendly starter config for Silver 02 (10 km/h test lane cap = 2.778 m/s)
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    controller_plugins: ["FollowPath"]
+    FollowPath:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 2.0            # 7.2 km/h cruise inside 10 km/h TRIAL cap
+      lookahead_dist: 3.5
+      min_lookahead_dist: 2.5
+      max_lookahead_dist: 6.0
+      use_velocity_scaled_lookahead_dist: true
+      use_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 3.0   # matches E08 R=2.976 m full lock!
+      regulated_linear_scaling_min_speed: 0.8
+      allow_reversing: false
+
+collision_monitor:
+  ros__parameters:
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    polygons: ["Silver02StopZone"]
+    Silver02StopZone:
+      type: "polygon"
+      # Rear axle origin: front bumper +2.095 m, stopping corridor +5.27 m = +7.37 m!
+      points: [7.37, 0.90, 7.37, -0.90, -0.50, -0.90, -0.50, 0.90]
+      action_type: "stop"
+      min_points: 1

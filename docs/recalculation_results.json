@@ -1,0 +1,326 @@
+{
+  "mass": {
+    "empty_kg": 582.0,
+    "empty_xcg_mm": 1238.01,
+    "empty_zcg_mm": 529.6,
+    "loaded_kg": 742.0,
+    "loaded_xcg_mm": 1270.24,
+    "loaded_zcg_mm": 584.14,
+    "front_kg": 362.11,
+    "rear_kg": 379.89,
+    "front_share_pct": 48.8,
+    "rear_share_pct": 51.2,
+    "pack_b_xcg_mm": 1364.58,
+    "pack_b_zcg_mm": 638.05,
+    "pack_b_front_kg": 320.69,
+    "pack_b_rear_kg": 421.31,
+    "pack_b_rear_delta_kg": 41.42,
+    "pack_b_cg_z_delta_mm": 53.91
+  },
+  "road": [
+    {
+      "case": "Point 1",
+      "kmh": 45.0,
+      "grade_pct": 0.0,
+      "accel_m_s2": 0.0,
+      "force_n": 176.69,
+      "motor_nm": 5.17,
+      "shaft_kw": 2.35,
+      "dc_kw": 2.67
+    },
+    {
+      "case": "Point 2",
+      "kmh": 45.0,
+      "grade_pct": 5.0,
+      "accel_m_s2": 0.0,
+      "force_n": 540.05,
+      "motor_nm": 15.8,
+      "shaft_kw": 7.18,
+      "dc_kw": 8.16
+    },
+    {
+      "case": "Point 3",
+      "kmh": 30.0,
+      "grade_pct": 5.0,
+      "accel_m_s2": 0.0,
+      "force_n": 502.55,
+      "motor_nm": 14.7,
+      "shaft_kw": 4.46,
+      "dc_kw": 5.06
+    },
+    {
+      "case": "Point 4",
+      "kmh": 20.0,
+      "grade_pct": 10.0,
+      "accel_m_s2": 0.0,
+      "force_n": 846.27,
+      "motor_nm": 24.76,
+      "shaft_kw": 5.0,
+      "dc_kw": 5.68
+    },
+    {
+      "case": "Point 5",
+      "kmh": 10.0,
+      "grade_pct": 15.0,
+      "accel_m_s2": 0.0,
+      "force_n": 1191.08,
+      "motor_nm": 34.85,
+      "shaft_kw": 3.52,
+      "dc_kw": 4.0
+    },
+    {
+      "case": "Point 6",
+      "kmh": 0.0,
+      "grade_pct": 15.0,
+      "accel_m_s2": 0.6,
+      "force_n": 1632.95,
+      "motor_nm": 47.77,
+      "shaft_kw": 0.0,
+      "dc_kw": 0.0
+    },
+    {
+      "case": "Point 7",
+      "kmh": 30.0,
+      "grade_pct": 0.0,
+      "accel_m_s2": 1.0,
+      "force_n": 881.19,
+      "motor_nm": 25.78,
+      "shaft_kw": 7.81,
+      "dc_kw": 8.88
+    }
+  ],
+  "motor_and_grip": {
+    "wheel_rpm_at_45_r275": 434.06,
+    "wheel_rpm_at_45_r285_book": 418.83,
+    "motor_rpm_at_45_r275": 4340.59,
+    "torque_knee_rpm_55nm_12kw": 2083.48,
+    "torque_knee_kmh": 21.6,
+    "avail_torque_8kw_at_top_nm": 17.6,
+    "avail_torque_12kw_at_4200_nm": 27.28,
+    "rear_static_load_n": 3726.72,
+    "wet_rear_grip_limit_n": 1304.35,
+    "peak_55nm_force_n": 1880.0,
+    "wheel_spin_risk_wet": true,
+    "rolling_force_saved_30kg_n": 4.41,
+    "dc_energy_saved_30kg_wh_km": 1.48
+  },
+  "energy_and_solar": {
+    "gross_wh": 7987.2,
+    "usable_wh": 6789.12,
+    "pack_specific_wh_kg": 92.87,
+    "pack_a_vol_l": 141.12,
+    "pack_a_wh_per_l": 56.6,
+    "voltage_window_v": [
+      89.6,
+      116.8
+    ],
+    "cont_dc_kw": 10.59,
+    "peak_dc_kw": 15.14,
+    "cont_current_nom_a": 103.43,
+    "cont_current_low_a": 118.2,
+    "peak_current_low_a": 168.93,
+    "cont_c_rate_low": 1.52,
+    "peak_c_rate_low": 2.17,
+    "range_90_wh_km": 75.43,
+    "range_130_wh_km": 52.22,
+    "range_180_wh_km": 37.72,
+    "range_180_with_10pct_reserve_km": 33.95,
+    "charge_h_exact_6789": 3.772,
+    "charge_h_rounded_6800": 3.778,
+    "ac_input_current_a": 9.15,
+    "pv_d11_area_m2": 0.6204,
+    "pv_d11_peak_w": 124.08,
+    "pv_d11_day_wh": 186.12,
+    "pv_after_5w_standby_wh": 66.12,
+    "pv_book_peak_w": 170.0,
+    "pv_book_day_wh": 255.0,
+    "ke_30kmh_wh": 7.16,
+    "four_stops_no_regen_wh_km": 34.61
+  },
+  "lv_and_thermal": {
+    "safety_w": 90.0,
+    "research_w": 195.0,
+    "comfort_w": 285.0,
+    "scheduled_lv_w": 570.0,
+    "hv_draw_for_lv_w": 619.6,
+    "hv_total_with_ac_kw": 1.5,
+    "pulse_lv_total_w": 1850.0,
+    "pulse_lv_current_a": 137.0,
+    "worst_case_aux_pack_kw": 2.89,
+    "worst_case_peak_pack_a": 184.5,
+    "independent_reserve_net_wh": 5.0,
+    "independent_reserve_nameplate_wh": 11.76,
+    "motor_inv_loss_kw_at_8kw": 1.09,
+    "gear_loss_kw_at_8kw": 0.51,
+    "pack_i2r_kw_at_118a": 0.28,
+    "coolant_flow_kg_s": 0.0761
+  },
+  "chassis_and_stopping": {
+    "turn_radius_m": 2.976,
+    "outer_steer_deg": 24.99,
+    "wall_turning_diam_m": 8.55,
+    "rear_outer_inner_ratio": 1.559,
+    "lat_accel_at_10kmh_full_lock_m_s2": 2.59,
+    "max_speed_full_lock_kmh": 7.61,
+    "min_radius_at_45kmh_m": 104.2,
+    "ssf_pack_a": 1.11,
+    "ssf_pack_b": 1.02,
+    "wheel_rate_f_n_mm": 13.42,
+    "wheel_rate_r_n_mm": 14.21,
+    "spring_rate_f_n_mm": 18.57,
+    "spring_rate_r_n_mm": 19.66,
+    "rear_shaft_angle_deg": 17.53,
+    "rear_shaft_plunge_mm": 9.25,
+    "brake_total_force_06g_n": 4367.4,
+    "brake_front_share_pct": 69.5,
+    "front_nm_per_wheel_06g": 417.6,
+    "front_pad_normal_kn": 12.56,
+    "stop_ke_45kmh_kj": 58.0,
+    "front_disc_10stops_dt_k": 146.1,
+    "grade_hold_20pct_n": 1427.5,
+    "grade_hold_nm_per_rear": 196.3,
+    "e14_steer_5m_rad": 0.326,
+    "e14_speed_5m_kmh": 9.86,
+    "stopping_cases": [
+      {
+        "condition": "Flat surface 1",
+        "kmh": 10.0,
+        "delay_s": 0.25,
+        "decel_m_s2": 1.5,
+        "reaction_m": 0.694,
+        "braking_m": 2.572,
+        "total_m": 3.266,
+        "clear_m": 5.266
+      },
+      {
+        "condition": "Flat surface 2",
+        "kmh": 10.0,
+        "delay_s": 0.5,
+        "decel_m_s2": 1.0,
+        "reaction_m": 1.389,
+        "braking_m": 3.858,
+        "total_m": 5.247,
+        "clear_m": 7.247
+      },
+      {
+        "condition": "Flat surface 3",
+        "kmh": 45.0,
+        "delay_s": 0.25,
+        "decel_m_s2": 3.0,
+        "reaction_m": 3.125,
+        "braking_m": 26.042,
+        "total_m": 29.167,
+        "clear_m": 31.167
+      },
+      {
+        "condition": "Flat surface 4",
+        "kmh": 45.0,
+        "delay_s": 0.25,
+        "decel_m_s2": 1.5,
+        "reaction_m": 3.125,
+        "braking_m": 52.083,
+        "total_m": 55.208,
+        "clear_m": 57.208
+      },
+      {
+        "condition": "Flat surface 5",
+        "kmh": 45.0,
+        "delay_s": 0.25,
+        "decel_m_s2": 5.886,
+        "reaction_m": 3.125,
+        "braking_m": 13.273,
+        "total_m": 16.398,
+        "clear_m": 18.398
+      }
+    ],
+    "time_budget_sum_ms": 250
+  },
+  "compute_and_bus": {
+    "camera_count": 7,
+    "total_images_per_s": 210,
+    "min_inferences_per_s_15fps": 105,
+    "raw_camera_gbps": 5.23,
+    "raw_camera_with_overhead_gbps": 6.53,
+    "compressed_mbps": 42.0,
+    "recording_gb_per_hour": 18.9,
+    "recording_gb_8_hours": 151.2,
+    "can_study_kbps": 156.0,
+    "can_study_util_pct": 31.2,
+    "time_align_err_10kmh_20ms_mm": 55.6,
+    "time_align_err_45kmh_20ms_mm": 250.0
+  },
+  "discrepancies": [
+    {
+      "id": "DISC-01",
+      "area": "Finished floor height",
+      "details": "Design Book 05 uses 330 mm (leaving only 20 mm above a 150 mm pack at 160 mm clearance). D04/D06 raise finished floor to 370 mm (60 mm allowance).",
+      "impact": "Use 370 mm baseline and validate under tolerance stack (9 mm residual worst-case in D06)."
+    },
+    {
+      "id": "DISC-02",
+      "area": "Solar array peak & daily yield",
+      "details": "Design Book 11 assumes 0.85 m\u00b2 \u2192 170.0 Wp (255.0 Wh/day). D11/XLSX fit 8 islands (0.6204 m\u00b2) \u2192 124.08 Wp (186.12 Wh/day), and only 66.12 Wh/day after 5 W continuous standby.",
+      "impact": "Design software & BMS sleep budget assuming \u2264124 Wp (or ~62 Wp half-array fallback), never 170 Wp."
+    },
+    {
+      "id": "DISC-03",
+      "area": "Motor continuous power",
+      "details": "Design Book 06 suggests 6 kW continuous; E03 Point 2 (45 km/h on 5% grade) needs 7.18 kW shaft / 8.16 kW DC. E01/E04 upgrade target to 8 kW continuous / 12 kW peak (30 s).",
+      "impact": "Enforce torque+power envelope in VCU (8 kW leaves little hot-day margin at 45 km/h, 5% grade)."
+    },
+    {
+      "id": "DISC-04",
+      "area": "Tyre rolling radius",
+      "details": "Design Book 06 uses unloaded \u00d8570 (r=285 mm \u2192 418.83 rpm). D01/E04/XLSX use loaded r=275 mm \u2192 434.06 rpm (4341 motor rpm at 10:1).",
+      "impact": "Calibrate wheel-speed odometry and EKF from measured loaded rolling circumference before testing."
+    },
+    {
+      "id": "DISC-05",
+      "area": "Usable battery Wh rounding",
+      "details": "XLSX Energy sheet computes 6789.12 Wh (102.4 \u00d7 78 \u00d7 0.85); Engineering Study rounds to 6800 Wh (3.778 h vs 3.772 h charge).",
+      "impact": "Negligible (~0.16%), use exact 6789.12 Wh in simulation and replace with supplier usable Wh once purchased."
+    },
+    {
+      "id": "DISC-06",
+      "area": "Data routing corridor & door occlusion",
+      "details": "D09 flags nominal data path at Y\u2212490 sits in a 20 mm gap between pack and sill. D08/D10 flag rear sliding doors can mask rear corner cameras C5/C6.",
+      "impact": "Move harness to protected sill channel above floor; lock out automated TRIAL mode whenever any door latch is unconfirmed."
+    },
+    {
+      "id": "DISC-07",
+      "area": "Battery location A vs B",
+      "details": "D05 compares preferred underfloor Option A vs sketch Option B (rear). Option B raises CG Z by ~54 mm, adds ~41.4 kg rear load, and clashes with motor top Z550.",
+      "impact": "Keep Option A as software & chassis baseline; do not install both packs."
+    },
+    {
+      "id": "DISC-08",
+      "area": "EPS steering interface & safety reserve",
+      "details": "D13 warns a conventional EPS assist motor alone is NOT a qualified automated steering interface. E07 shows coincident LV pulse + AC could hit ~2.89 kW / 184 A at pack (vs 1.5 kW / 169 A scenario).",
+      "impact": "Treat automation as separate research config requiring certified steer-by-wire/brake-by-wire + independent 12V safety supply."
+    },
+    {
+      "id": "DISC-09",
+      "area": "Rear camera C7 height",
+      "details": "D03/E11 revise C7 rear camera to Z1000 mm above rear lamp, clear of photovoltaic panel and glare blade.",
+      "impact": "Verify against real body CAD/scan before printing brackets or training depth models."
+    },
+    {
+      "id": "DISC-10",
+      "area": "Half-array solar & standby balance",
+      "details": "2-row half-array fallback (~62 Wp) yields ~93 Wh/day vs 120 Wh/day for 5 W continuous standby \u2192 net \u221227 Wh/day deficit.",
+      "impact": "Implement deep-sleep BMS/VCU wake strategy (<1.5 W average standby) or disable parked solar-only maintenance claims."
+    },
+    {
+      "id": "DISC-11",
+      "area": "E08 unsprung mass & E16 door/glass budget",
+      "details": "E08 assumes 30 kg/corner (120 kg unsprung) while E02 budgets 109 kg total for wheels + suspension + brakes. E16 budgets 68 kg total closures+glazing: 2\u00d718 kg doors + 22.5 kg glass leaves only 9.5 kg.",
+      "impact": "Re-verify spring rates and closure mass from real corner/door supplier quotes before tooling."
+    },
+    {
+      "id": "DISC-12",
+      "area": "Pack B Z-overlap & VCU rail clearance",
+      "details": "Option B rear pack (Z445\u2013905) overlaps rear drive box (Z230\u2013550) by 105 mm in Z. Nose VCU/compute width 710 mm (Y\u00b1355) leaves only 5 mm/side to front rail Y\u00b1360.",
+      "impact": "Lock Option A baseline; verify VCU enclosure width & D01 left-handed \u2192 E13 right-handed frame transform in CAD."
+    }
+  ]
+}

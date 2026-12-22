@@ -1,0 +1,133 @@
+VERSION "0.1.0"
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: 
+
+
+BO_ 257 VCU_DriverInputs: 8 Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AliveCounter : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ GearReq : 46|2@1+ (1,0) [0|0] "enum" Vector__XXX
+ SG_ SupplyOk : 45|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ BrakeSwitch : 44|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ BrakePaddle : 32|12@1+ (0.001,0.0) [0.0|1.0] "norm" Vector__XXX
+ SG_ RockerB : 16|16@1+ (0.001,-1.0) [-1.0|1.0] "norm" Vector__XXX
+ SG_ RockerA : 0|16@1+ (0.001,-1.0) [-1.0|1.0] "norm" Vector__XXX
+
+BO_ 272 BMS_PackLimits: 8 Vector__XXX
+ SG_ AliveCounter : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FaultActive : 50|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ ContactorClosed : 49|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ IsolationOk : 48|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ MaxCellTemp_C : 40|8@1+ (1,-40) [-40|120] "degC" Vector__XXX
+ SG_ Soc_pct : 32|8@1+ (0.5,0.0) [0.0|100.0] "%" Vector__XXX
+ SG_ MaxChg_A : 22|10@1+ (0.5,0.0) [0.0|200.0] "A" Vector__XXX
+ SG_ MaxDisch_A : 12|10@1+ (0.5,0.0) [0.0|300.0] "A" Vector__XXX
+ SG_ PackVoltage_V : 0|12@1+ (0.1,0.0) [0.0|150.0] "V" Vector__XXX
+
+BO_ 288 VCU_TorqueRequest: 8 Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AliveCounter : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Mode : 19|3@1+ (1,0) [0|0] "enum" Vector__XXX
+ SG_ DriveEnable : 18|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ Direction : 16|2@1+ (1,0) [0|0] "enum" Vector__XXX
+ SG_ TorqueCmd_Nm : 0|16@1- (0.1,0.0) [-60.0|60.0] "Nm" Vector__XXX
+
+BO_ 304 INV_Status: 8 Vector__XXX
+ SG_ AliveCounter : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FaultFlags : 48|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ MotorTemp_C : 40|8@1+ (1,-40) [-40|180] "degC" Vector__XXX
+ SG_ InverterTemp_C : 32|8@1+ (1,-40) [-40|150] "degC" Vector__XXX
+ SG_ MotorSpeed_rpm : 16|16@1- (1,0) [-6000|6000] "rpm" Vector__XXX
+ SG_ ActualTorque_Nm : 0|16@1- (0.1,0.0) [-80.0|80.0] "Nm" Vector__XXX
+
+BO_ 320 BRK_WheelFeedback: 8 Vector__XXX
+ SG_ AliveCounter : 57|7@1+ (1,0) [0|127] "" Vector__XXX
+ SG_ AbsActive : 56|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ Pressure_bar : 48|8@1+ (0.5,0.0) [0.0|127.5] "bar" Vector__XXX
+ SG_ WheelRR_kmh : 36|12@1- (0.1,0.0) [-60.0|60.0] "km/h" Vector__XXX
+ SG_ WheelRL_kmh : 24|12@1- (0.1,0.0) [-60.0|60.0] "km/h" Vector__XXX
+ SG_ WheelFR_kmh : 12|12@1- (0.1,0.0) [-60.0|60.0] "km/h" Vector__XXX
+ SG_ WheelFL_kmh : 0|12@1- (0.1,0.0) [-60.0|60.0] "km/h" Vector__XXX
+
+BO_ 336 SAF_MonitorHeartbeat: 8 Vector__XXX
+ SG_ AliveCounter : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VetoReasonCode : 16|16@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ PermittedSpeed_kmh : 8|8@1+ (0.25,0.0) [0.0|63.75] "km/h" Vector__XXX
+ SG_ EstopPressed : 4|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ ChargePlugged : 3|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ DoorsLatched : 2|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ SafeStopReq : 1|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ VetoActive : 0|1@1+ (1,0) [0|0] "bool" Vector__XXX
+
+BO_ 352 ADS_SteerAndBrakeReq: 8 Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AliveCounter : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ BrakeEnable : 29|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ SteerEnable : 28|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ BrakeDecel_ms2 : 16|12@1+ (0.01,0.0) [0.0|10.0] "m/s^2" Vector__XXX
+ SG_ SteerAngle_rad : 0|16@1- (0.001,0.0) [-0.8|0.8] "rad" Vector__XXX
+
+BO_ 368 PV_SolarStatus: 8 Vector__XXX
+ SG_ PanelTemp_C : 32|8@1+ (1,-40) [-40|120] "degC" Vector__XXX
+ SG_ MpptActive : 24|1@1+ (1,0) [0|0] "bool" Vector__XXX
+ SG_ SolarVoltage_V : 12|12@1+ (0.1,0.0) [0.0|200.0] "V" Vector__XXX
+ SG_ SolarPower_W : 0|12@1+ (0.25,0.0) [0.0|500.0] "W" Vector__XXX
+
+
+
+
+CM_ BO_ 257 "E12 Dual-channel thumb rocker A/B & brake paddle (max age 30 ms)";
+CM_ BO_ 272 "E12 BMS voltage, current limits, SoC, temp, isolation (max age 150 ms)";
+CM_ BO_ 288 "E12 Signed motor shaft torque command (max age 30 ms)";
+CM_ BO_ 304 "Inverter feedback: actual torque, motor rpm, temp, faults";
+CM_ BO_ 320 "E12 Four signed wheel speeds, brake pressure, ABS (max age 40 ms)";
+CM_ BO_ 336 "E12 Independent Safety Monitor heartbeat & veto (max age 60 ms)";
+CM_ BO_ 352 "E12 Autoware-bridged steer & service brake requests (max age 30 ms)";
+CM_ BO_ 368 "D11/D12 Rear flexible solar MPPT telemetry";
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 257 10;
+BA_ "GenMsgCycleTime" BO_ 272 50;
+BA_ "GenMsgCycleTime" BO_ 288 10;
+BA_ "GenMsgCycleTime" BO_ 304 10;
+BA_ "GenMsgCycleTime" BO_ 320 10;
+BA_ "GenMsgCycleTime" BO_ 336 20;
+BA_ "GenMsgCycleTime" BO_ 352 10;
+BA_ "GenMsgCycleTime" BO_ 368 1000;
+
+
+
+

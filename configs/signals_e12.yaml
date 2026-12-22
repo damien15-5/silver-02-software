@@ -1,0 +1,69 @@
+# Silver 02 — Semantic Signal Contract (Sheet E12 & E13)
+# NOTE: These are study semantic signals and timing budgets, NOT OEM supplier CAN IDs.
+# Update IDs and scaling factors in can/silver02.dbc once supplier DBCs arrive.
+
+can_bus:
+  baud_bps: 500000
+  study_msg_count: 12
+  study_rate_hz: 100
+  study_frame_bits: 130
+
+signals:
+  driver_inputs:
+    sample_hz: 200
+    eval_hz: 100
+    max_age_ms: 30
+    source: "Rocker A/B & brake channels"
+    target: "Safety VCU"
+    channel_mismatch_tol: 0.08
+    neutral_deadband: 0.05
+    on_fault: "cancel_drive_physical_brake_independent"
+
+  pack_limits:
+    rate_hz: 20
+    max_age_ms: 150
+    source: "BMS"
+    target: "VCU & OBC"
+    on_fault: "forbid_new_torque_and_charge_coordinated_stop"
+
+  wheel_feedback:
+    rate_hz: 100
+    max_age_ms: 40
+    source: "Brake ECU"
+    target: "VCU"
+    on_fault: "disable_dependent_functions_fallback_braking"
+
+  local_trajectory:
+    rate_hz: 20
+    max_age_ms: 100
+    source: "Planner"
+    target: "Motion Controller"
+    on_fault: "expire_reject_frame_mismatch_request_stop"
+
+  steering_request:
+    rate_hz: 100
+    max_age_ms: 30
+    source: "Motion Controller"
+    target: "Supervised Steering Interface"
+    on_fault: "validated_stop_no_sudden_centering"
+
+  torque_request:
+    rate_hz: 100
+    max_age_ms: 30
+    source: "VCU"
+    target: "Inverter"
+    on_fault: "remove_positive_demand_torque_inhibit"
+
+  service_brake:
+    rate_hz: 100
+    max_age_ms: 30
+    source: "Safety Controller"
+    target: "Validated Brake Unit"
+    on_fault: "trigger_independent_fallback_never_silent_release"
+
+  monitor_heartbeat:
+    rate_hz: 50
+    max_age_ms: 60
+    source: "Independent Supervisor"
+    target: "Motion Controllers"
+    on_fault: "request_safe_stop_latch_veto"

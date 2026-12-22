@@ -1,0 +1,25 @@
+name: Silver 02 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Generate and validate CAN DBC
+        run: python can/generate_dbc.py
+      - name: Run recalculation engine
+        run: python -m silver02.engineering.recalculate
+      - name: Run pytest (recalculations, E19 fault injection, safety monitor, coordinates, ML)
+        run: pytest

@@ -1,0 +1,129 @@
+# Silver 02 — Camera & Radar Register (Sheets D10, E11, E13)
+# Body coordinates: X nose->tail (mm), Y positive right (mm), Z up (mm).
+# Yaw: 0 deg forward, positive LEFT. Pitch: degrees down.
+# Rear-axle ROS/control frame bridge (E13):
+#   x_m = (2095 - X_mm) / 1000
+#   y_m = -Y_mm / 1000
+#   z_m = Z_mm / 1000
+
+coordinate_bridge:
+  rear_axle_x_mm: 2095.0
+
+cameras:
+  C1_forward:
+    x_mm: 640
+    y_mm: 0
+    z_mm: 1440
+    yaw_deg: 0
+    pitch_down_deg: 2
+    hfov_deg: 110
+    vfov_deg: 60
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Behind wiped clear canopy"
+    door_occlusion_risk: false
+  C2_nose:
+    x_mm: 20
+    y_mm: 0
+    z_mm: 560
+    yaw_deg: 0
+    pitch_down_deg: 20
+    hfov_deg: 190
+    vfov_deg: 90
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Sealed fisheye at fixed nose, clear of light blade"
+    door_occlusion_risk: false
+  C3_left_forward:
+    x_mm: 670
+    y_mm: -700
+    z_mm: 1000
+    yaw_deg: 70
+    pitch_down_deg: 12
+    hfov_deg: 130
+    vfov_deg: 90
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Fixed shoulder ahead of left sliding door"
+    door_occlusion_risk: false
+  C4_right_forward:
+    x_mm: 670
+    y_mm: 700
+    z_mm: 1000
+    yaw_deg: -70
+    pitch_down_deg: 12
+    hfov_deg: 130
+    vfov_deg: 90
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Fixed shoulder ahead of right sliding door"
+    door_occlusion_risk: false
+  C5_left_rear:
+    x_mm: 2220
+    y_mm: -650
+    z_mm: 960
+    yaw_deg: 129
+    pitch_down_deg: 13
+    hfov_deg: 120
+    vfov_deg: 80
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Fixed left rear quarter"
+    door_occlusion_risk: true
+  C6_right_rear:
+    x_mm: 2220
+    y_mm: 650
+    z_mm: 960
+    yaw_deg: -129
+    pitch_down_deg: 13
+    hfov_deg: 120
+    vfov_deg: 80
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Fixed right rear quarter"
+    door_occlusion_risk: true
+  C7_rear:
+    x_mm: 2480
+    y_mm: 0
+    z_mm: 1000
+    yaw_deg: 180
+    pitch_down_deg: 15
+    hfov_deg: 190
+    vfov_deg: 90
+    res_w: 1920
+    res_h: 1080
+    fps: 30
+    bits_per_pixel: 12
+    compressed_mbps: 6.0
+    location: "Fixed clear zone above rear lamp (D03 revised Z1000)"
+    door_occlusion_risk: false
+
+radars:
+  R_front_left: {x_mm: 100, y_mm: -420, z_mm: 500, role: "corner_radar"}
+  R_front_right: {x_mm: 100, y_mm: 420, z_mm: 500, role: "corner_radar"}
+  R_rear_left: {x_mm: 2400, y_mm: -420, z_mm: 500, role: "corner_radar"}
+  R_rear_right: {x_mm: 2400, y_mm: 420, z_mm: 500, role: "corner_radar"}
+  R_front_center: {x_mm: 50, y_mm: 0, z_mm: 450, role: "forward_radar"}
+
+bandwidth_study:
+  raw_overhead_factor: 1.25
+  target_infer_fps_per_cam: 15
+  recording_hours: 8

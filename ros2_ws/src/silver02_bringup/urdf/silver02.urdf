@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<!-- Silver 02 A01 Concept URDF (Right-handed ROS frame: rear axle origin, x fwd, y left, z up, metres) -->
+<!-- Coordinate bridge from D02 (E13): x = (2095 - X_mm)/1000, y = -Y_mm/1000, z = Z_mm/1000 -->
+<robot name="silver02">
+  <link name="base_link">
+    <!-- Main body envelope: 2.50 m L x 1.50 m W x 1.65 m H; centre shifted +0.845 m ahead of rear axle -->
+    <visual>
+      <origin xyz="0.845 0.0 0.905" rpy="0 0 0"/>
+      <geometry><box size="2.50 1.50 1.49"/></geometry>
+      <material name="silver"><color rgba="0.78 0.80 0.82 0.85"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0.845 0.0 0.905" rpy="0 0 0"/>
+      <geometry><box size="2.50 1.50 1.49"/></geometry>
+    </collision>
+  </link>
+
+  <!-- E11 Camera TF frames (yaw: 0 fwd, +left; pitch: +down in E11 = +about Y in ROS) -->
+  <link name="cam_c1_forward"/>
+  <joint name="cam_c1_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c1_forward"/>
+    <origin xyz="1.455 0.000 1.440" rpy="0 0.0349 0.0"/>
+  </joint>
+
+  <link name="cam_c2_nose"/>
+  <joint name="cam_c2_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c2_nose"/>
+    <origin xyz="2.075 0.000 0.560" rpy="0 0.3491 0.0"/>
+  </joint>
+
+  <link name="cam_c3_left_forward"/>
+  <joint name="cam_c3_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c3_left_forward"/>
+    <origin xyz="1.425 0.700 1.000" rpy="0 0.2094 1.2217"/>
+  </joint>
+
+  <link name="cam_c4_right_forward"/>
+  <joint name="cam_c4_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c4_right_forward"/>
+    <origin xyz="1.425 -0.700 1.000" rpy="0 0.2094 -1.2217"/>
+  </joint>
+
+  <link name="cam_c5_left_rear"/>
+  <joint name="cam_c5_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c5_left_rear"/>
+    <origin xyz="-0.125 0.650 0.960" rpy="0 0.2269 2.2515"/>
+  </joint>
+
+  <link name="cam_c6_right_rear"/>
+  <joint name="cam_c6_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c6_right_rear"/>
+    <origin xyz="-0.125 -0.650 0.960" rpy="0 0.2269 -2.2515"/>
+  </joint>
+
+  <link name="cam_c7_rear"/>
+  <joint name="cam_c7_joint" type="fixed">
+    <parent link="base_link"/><child link="cam_c7_rear"/>
+    <origin xyz="-0.385 0.000 1.000" rpy="0 0.2618 3.1416"/>
+  </joint>
+
+  <!-- D10 Radar TF frames -->
+  <link name="radar_front_center"/>
+  <joint name="radar_fc_joint" type="fixed">
+    <parent link="base_link"/><child link="radar_front_center"/>
+    <origin xyz="2.045 0.000 0.450" rpy="0 0 0"/>
+  </joint>
+  <link name="radar_fl"/>
+  <joint name="radar_fl_joint" type="fixed">
+    <parent link="base_link"/><child link="radar_fl"/>
+    <origin xyz="1.995 0.420 0.500" rpy="0 0 0.7854"/>
+  </joint>
+  <link name="radar_fr"/>
+  <joint name="radar_fr_joint" type="fixed">
+    <parent link="base_link"/><child link="radar_fr"/>
+    <origin xyz="1.995 -0.420 0.500" rpy="0 0 -0.7854"/>
+  </joint>
+  <link name="radar_rl"/>
+  <joint name="radar_rl_joint" type="fixed">
+    <parent link="base_link"/><child link="radar_rl"/>
+    <origin xyz="-0.305 0.420 0.500" rpy="0 0 2.3562"/>
+  </joint>
+  <link name="radar_rr"/>
+  <joint name="radar_rr_joint" type="fixed">
+    <parent link="base_link"/><child link="radar_rr"/>
+    <origin xyz="-0.305 -0.420 0.500" rpy="0 0 -2.3562"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="0.825 0.0 0.584" rpy="0 0 0"/>
+  </joint>
+</robot>

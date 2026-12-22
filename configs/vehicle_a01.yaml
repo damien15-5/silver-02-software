@@ -1,0 +1,169 @@
+# Silver 02 — Single Source of Truth (A01 Concept Study)
+# Coordinates (D01): X nose->tail (mm), Y positive right (mm), Z up from ground (mm).
+# All values cross-referenced with Silver-02-Calculations-A01.xlsx & Engineering Study A01.
+
+vehicle:
+  name: "Silver 02"
+  revision: "A01"
+  status: "engineering_concept_not_released_for_road_use"
+  target_city: "Lagos, Nigeria"
+  seats: 2
+  driver_side: "LH"
+  envelope_mm:
+    length: 2500
+    width: 1500
+    height: 1650
+    wheelbase: 1690
+    front_axle_x: 405
+    rear_axle_x: 2095
+    track: 1300
+    front_overhang: 405
+    rear_overhang: 405
+    ground_clearance: 160
+    finished_floor_z_a01: 370
+    finished_floor_z_book: 330
+    free_tyre_diameter: 570
+    free_tyre_radius: 285
+    tyre_tread_width: 145
+    rolling_radius_m: 0.275
+    door_clear_opening: 800
+    door_length: 860
+    door_closed_x: [830, 1690]
+    door_translate_out_mm: 110
+    door_slide_aft_mm: 870
+
+mass_budget:
+  # [kg, X_mm, Z_mm] — matches Silver-02-Calculations-A01.xlsx sheet "Mass"
+  items:
+    spaceframe_and_cradles: [95.0, 1260.0, 590.0]
+    closures_and_glazing: [68.0, 1280.0, 980.0]
+    wheels_and_tyres: [44.0, 1250.0, 285.0]
+    suspension_and_hubs: [42.0, 1250.0, 325.0]
+    rack_and_column: [12.0, 530.0, 540.0]
+    friction_brakes: [23.0, 1100.0, 300.0]
+    pack_and_bms: [86.0, 1250.0, 275.0]
+    carrier_and_guard: [14.0, 1250.0, 205.0]
+    drive_and_shafts: [42.0, 2070.0, 365.0]
+    conversion_and_lv: [28.0, 510.0, 530.0]
+    cabin_and_restraints: [42.0, 1360.0, 710.0]
+    hvac_and_fluids: [21.0, 540.0, 470.0]
+    harness_and_lights: [14.0, 1180.0, 760.0]
+    pv_and_carrier: [7.0, 2180.0, 1150.0]
+    automation_option: [18.0, 870.0, 850.0]
+    growth_reserve: [26.0, 1250.0, 600.0]
+  occupants:
+    two_users: [150.0, 1380.0, 800.0]
+    personal_effects: [10.0, 1500.0, 520.0]
+  pack_b_sensitivity_shift_mm:
+    mass_kg: 100.0
+    dx: 700.0
+    dz: 400.0
+
+road_model:
+  rolling_resistance_coeff: 0.015
+  air_density_kg_m3: 1.20
+  cda_m2: 0.72
+  rolling_radius_m: 0.275
+  gear_ratio: 10.0
+  gear_efficiency: 0.94
+  motor_inverter_efficiency: 0.88
+  gravity_m_s2: 9.81
+  wet_friction_mu: 0.35
+
+powertrain:
+  continuous_shaft_kw: 8.0
+  peak_shaft_kw: 12.0
+  peak_duration_s: 30.0
+  peak_torque_nm: 55.0
+  continuous_torque_nm_at_1930rpm: 25.0
+  max_motor_rpm_design: 4341.0
+  manual_top_speed_kmh: 45.0
+  automated_trial_top_speed_kmh: 10.0
+  reverse_speed_limit_kmh: 8.0
+
+battery:
+  chemistry: "LFP"
+  series_groups: 32
+  nominal_cell_v: 3.2
+  min_cell_v_corner: 2.8
+  max_cell_v_corner: 3.65
+  nominal_voltage_v: 102.4
+  capacity_ah: 78.0
+  usable_fraction: 0.85
+  illustrative_internal_r_ohm: 0.020
+  consumption_study_wh_km: 130.0
+  consumption_high_wh_km: 180.0
+  consumption_low_wh_km: 90.0
+  pack_a_bounds_mm:
+    x: [760, 1740]
+    y: [-480, 480]
+    z: [200, 350]
+  pack_b_bounds_mm:
+    x: [1790, 2110]
+    y: [-480, 480]
+    z: [445, 905]
+
+charging_and_solar:
+  ac_plug_kw: 2.0
+  ac_voltage_v: 230.0
+  ac_power_factor: 0.95
+  obc_efficiency: 0.90
+  pv_module_count: 8
+  pv_module_width_m: 0.470
+  pv_module_height_m: 0.165
+  pv_peak_density_w_m2: 200.0
+  pv_equiv_sun_hours: 2.0
+  pv_net_yield_fraction: 0.75
+  pv_book_area_m2: 0.85
+  standby_load_w: 5.0
+
+low_voltage_and_thermal:
+  safety_vcu_bms_gateway_w: 35.0
+  safety_brake_steer_elec_w: 35.0
+  safety_monitor_alert_w: 20.0
+  research_compute_w: 110.0
+  research_cameras_w: 28.0       # 7 x 4 W
+  research_radars_w: 35.0        # 5 x 7 W
+  research_pos_net_w: 22.0
+  comfort_lighting_w: 65.0
+  comfort_wiper_washer_w: 45.0
+  comfort_displays_w: 35.0
+  comfort_blower_pumps_w: 140.0
+  dcdc_efficiency: 0.92
+  ac_compressor_w: 880.0
+  scheduled_aux_scenario_kw: 1.5
+  pulse_steering_w: 650.0
+  pulse_brake_assist_w: 450.0
+  pulse_door_w: 180.0
+  lv_bus_nominal_v: 13.5
+  independent_reserve_w: 300.0
+  independent_reserve_s: 60.0
+  independent_reserve_avail_frac: 0.50
+  independent_reserve_conv_eff: 0.85
+  coolant_cp_kj_kgk: 3.6
+  coolant_delta_t_k: 5.0
+
+chassis_and_braking:
+  inner_lock_deg: 36.0
+  front_travel_pm_mm: 60.0
+  unsprung_per_corner_kg: 30.0
+  ride_freq_hz: 1.5
+  spring_motion_ratio: 0.85
+  trial_lat_accel_limit_m_s2: 1.5
+  brake_design_decel_g: 0.6
+  rotor_eff_radius_m: 0.095
+  pad_mu: 0.35
+  disc_mass_kg: 3.0
+  disc_cp_j_kgk: 460.0
+  grade_hold_pct: 20.0
+  rear_shaft_projected_span_mm: 190.0
+  rear_shaft_vert_disp_mm: 60.0
+  rear_axle_centre_x_mm: 2095.0
+  automation_time_budget_ms:
+    capture: 34
+    transport: 16
+    inference: 50
+    fusion: 30
+    planning: 25
+    command: 15
+    actuator: 80

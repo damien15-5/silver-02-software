@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>silver02_bringup</name>
+  <version>0.1.0</version>
+  <description>ROS 2 Humble bringup, URDF, EKF (robot_localization), and Nav2 configs for Silver 02 test-lane trials.</description>
+  <maintainer email="damien15-5@users.noreply.github.com">Silver 02 Team</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>autoware_control_msgs</exec_depend>
+  <exec_depend>rosbag2_transport</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

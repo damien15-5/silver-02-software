@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Logs, models & large binaries
+*.bag
+*.db3
+*.mcap
+*.mf4
+*.blf
+*.pt
+*.onnx
+*.engine
+logs/
+outputs/
+tmp/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
